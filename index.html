@@ -7,24 +7,18 @@
   <title>戦国御伽草子・犬夜叉日語學習帖</title>
   <style>
     :root {
-      --bg-washi: #FAF8F5;       /* 主背景：溫潤和紙白 */
-      --card-white: #FFFFFF;     /* 卡片背景：純白 */
-      --red-primary: #C82828;    /* 主強調色：火鼠裘／巫女袴紅 */
-      --red-dark: #9A1B1B;       /* 深紅：按鈕懸停與標題強調 */
-      --red-light: #FCEEEE;      /* 淡紅：重點解析底色與標籤 */
-      --border-red: #E6CCCC;     /* 邊框：淡紅細線 */
-      --text-ink: #222222;       /* 主文字：墨黑 */
-      --text-muted: #5F5F5F;     /* 輔助文字：灰墨 */
-      --correct-green: #2E7D32;  /* 測驗答對提示綠 */
-      --correct-bg: #E8F5E9;     /* 測驗答對淡綠底 */
+      --bg-washi: #FAF8F5;
+      --card-white: #FFFFFF;
+      --red-primary: #C82828;
+      --red-dark: #9A1B1B;
+      --red-light: #FCEEEE;
+      --border-red: #E6CCCC;
+      --text-ink: #222222;
+      --text-muted: #5F5F5F;
+      --correct-green: #2E7D32;
+      --correct-bg: #E8F5E9;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-washi);
@@ -34,13 +28,7 @@
       line-height: 1.7;
       padding-bottom: 60px;
     }
-
-    /* 假名隱藏模式 */
-    body.hide-furigana rt {
-      visibility: hidden;
-    }
-
-    /* 頂部和風標題區 */
+    body.hide-furigana rt { visibility: hidden; }
     header {
       background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-primary) 100%);
       color: #FFFFFF;
@@ -49,7 +37,6 @@
       border-bottom: 4px solid #7A1212;
       box-shadow: 0 4px 12px rgba(154, 27, 27, 0.18);
     }
-
     header .subtitle-jp {
       font-size: 0.9rem;
       letter-spacing: 0.25em;
@@ -57,1011 +44,142 @@
       margin-bottom: 4px;
       font-family: "Noto Serif JP", "Yu Mincho", serif;
     }
-
-    header h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    header p {
-      font-size: 0.95rem;
-      opacity: 0.95;
-      max-width: 650px;
-      margin: 0 auto;
-    }
-
-    /* 主容器 */
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 16px;
-    }
-
-    /* 頂部控制列（分頁切換 + 假名開關） */
+    header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+    header p { font-size: 0.95rem; opacity: 0.95; max-width: 650px; margin: 0 auto; }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px; }
     .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--card-white);
-      padding: 14px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border-red);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--card-white); padding: 14px 18px; border-radius: 12px;
+      border: 1px solid var(--border-red); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); margin-bottom: 20px;
     }
-
-    .nav-tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 10px 18px;
-      border-radius: 8px;
-      border: 1.5px solid var(--red-primary);
-      background: var(--card-white);
-      color: var(--red-primary);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 10px 18px; border-radius: 8px; border: 1.5px solid var(--red-primary);
+      background: var(--card-white); color: var(--red-primary); font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
     }
-
-    .tab-btn:hover {
-      background: var(--red-light);
-    }
-
-    .tab-btn.active {
-      background: var(--red-primary);
-      color: #FFFFFF;
-    }
-
+    .tab-btn:hover { background: var(--red-light); }
+    .tab-btn.active { background: var(--red-primary); color: #FFFFFF; }
     .furigana-toggle-btn {
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border-red);
-      background: var(--bg-washi);
-      color: var(--text-ink);
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border-red);
+      background: var(--bg-washi); color: var(--text-ink); font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 6px;
     }
-
-    .furigana-toggle-btn:hover {
-      border-color: var(--red-primary);
-      background: var(--red-light);
-    }
-
-    /* 角色篩選列 */
-    .filter-section {
-      margin-bottom: 22px;
-    }
-
-    .filter-label {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .character-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .furigana-toggle-btn:hover { border-color: var(--red-primary); background: var(--red-light); }
+    .filter-section { margin-bottom: 22px; }
+    .filter-label { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600; }
+    .character-filters { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
-      padding: 8px 14px;
-      border-radius: 20px;
-      border: 1px solid var(--border-red);
-      background: var(--card-white);
-      color: var(--text-ink);
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border-red);
+      background: var(--card-white); color: var(--text-ink); font-size: 0.92rem; font-weight: 500;
+      cursor: pointer; transition: all 0.18s ease;
     }
-
-    .filter-btn:hover {
-      border-color: var(--red-primary);
-      color: var(--red-primary);
-    }
-
-    .filter-btn.active {
-      background: var(--red-primary);
-      color: #FFFFFF;
-      border-color: var(--red-primary);
-      font-weight: 700;
-    }
-
-    /* 台詞卡片 */
-    .quotes-list {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
+    .filter-btn:hover { border-color: var(--red-primary); color: var(--red-primary); }
+    .filter-btn.active { background: var(--red-primary); color: #FFFFFF; border-color: var(--red-primary); font-weight: 700; }
+    .quotes-list { display: flex; flex-direction: column; gap: 22px; }
     .quote-card {
-      background: var(--card-white);
-      border: 1px solid var(--border-red);
-      border-left: 6px solid var(--red-primary);
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      background: var(--card-white); border: 1px solid var(--border-red); border-left: 6px solid var(--red-primary);
+      border-radius: 12px; padding: 22px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
     }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
     .char-badge {
-      background: var(--red-primary);
-      color: #FFFFFF;
-      padding: 4px 14px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      background: var(--red-primary); color: #FFFFFF; padding: 4px 14px; border-radius: 6px;
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.05em;
     }
-
-    .quote-index {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* 日文原文與假名標注 */
+    .quote-index { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
     .jp-quote {
       font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: 1.42rem;
-      font-weight: 700;
-      line-height: 2.2;
-      color: var(--text-ink);
-      margin-bottom: 10px;
-      padding: 10px 14px;
-      background: var(--bg-washi);
-      border-radius: 8px;
+      font-size: 1.42rem; font-weight: 700; line-height: 2.2; color: var(--text-ink);
+      margin-bottom: 10px; padding: 10px 14px; background: var(--bg-washi); border-radius: 8px;
     }
-
-    ruby {
-      ruby-align: center;
-    }
-
-    rt {
-      font-family: "Noto Sans JP", sans-serif;
-      font-size: 0.68rem;
-      font-weight: 500;
-      color: var(--red-dark);
-    }
-
-    .zh-quote {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      padding-left: 6px;
-      border-left: 3px solid var(--border-red);
-    }
-
-    /* 日語好玩之處 */
+    ruby { ruby-align: center; }
+    rt { font-family: "Noto Sans JP", sans-serif; font-size: 0.68rem; font-weight: 500; color: var(--red-dark); }
+    .zh-quote { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 18px; padding-left: 6px; border-left: 3px solid var(--border-red); }
     .fun-point-box {
-      background: var(--red-light);
-      border: 1px solid var(--border-red);
-      border-radius: 10px;
-      padding: 15px 18px;
-      margin-bottom: 18px;
+      background: var(--red-light); border: 1px solid var(--border-red); border-radius: 10px;
+      padding: 15px 18px; margin-bottom: 18px;
     }
-
-    .fun-point-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--red-dark);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .fun-point-text {
-      font-size: 0.96rem;
-      color: var(--text-ink);
-      line-height: 1.68;
-    }
-
+    .fun-point-title { font-size: 1rem; font-weight: 700; color: var(--red-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .fun-point-text { font-size: 0.96rem; color: var(--text-ink); line-height: 1.68; }
     .fun-point-text code {
-      background: #FFFFFF;
-      color: var(--red-dark);
-      padding: 1px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--border-red);
-      font-family: "Noto Sans JP", monospace;
-      font-weight: 700;
+      background: #FFFFFF; color: var(--red-dark); padding: 1px 6px; border-radius: 4px;
+      border: 1px solid var(--border-red); font-family: "Noto Sans JP", monospace; font-weight: 700;
     }
-
-    /* 重點單字網格 */
-    .vocab-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-ink);
-      margin-bottom: 10px;
-    }
-
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
-    }
-
-    .vocab-item {
-      background: var(--bg-washi);
-      border: 1px solid var(--border-red);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .vocab-word {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--red-dark);
-    }
-
-    .vocab-reading {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
-    .vocab-meaning {
-      font-size: 0.92rem;
-      color: var(--text-ink);
-      font-weight: 500;
-    }
-
-    /* 測驗視圖 */
-    .quiz-section {
-      display: none;
-    }
-
-    .quiz-section.active {
-      display: block;
-    }
-
-    .quotes-section {
-      display: none;
-    }
-
-    .quotes-section.active {
-      display: block;
-    }
-
+    .vocab-title { font-size: 0.96rem; font-weight: 700; color: var(--text-ink); margin-bottom: 10px; }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .vocab-item { background: var(--bg-washi); border: 1px solid var(--border-red); border-radius: 8px; padding: 10px 12px; }
+    .vocab-word { font-size: 1.05rem; font-weight: 700; color: var(--red-dark); }
+    .vocab-reading { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2px; }
+    .vocab-meaning { font-size: 0.92rem; color: var(--text-ink); font-weight: 500; }
+    .quiz-section, .quotes-section { display: none; }
+    .quiz-section.active, .quotes-section.active { display: block; }
     .quiz-card {
-      background: var(--card-white);
-      border: 1px solid var(--border-red);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      background: var(--card-white); border: 1px solid var(--border-red); border-radius: 14px;
+      padding: 24px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     }
-
     .quiz-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
-      border-bottom: 1.5px solid var(--border-red);
-      flex-wrap: wrap;
-      gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px;
+      margin-bottom: 20px; border-bottom: 1.5px solid var(--border-red); flex-wrap: wrap; gap: 10px;
     }
-
-    .quiz-progress {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--red-dark);
-    }
-
+    .quiz-progress { font-size: 1rem; font-weight: 700; color: var(--red-dark); }
     .quiz-score-board {
-      background: var(--red-light);
-      color: var(--red-dark);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: 1px solid var(--border-red);
+      background: var(--red-light); color: var(--red-dark); padding: 6px 14px; border-radius: 20px;
+      font-weight: 700; font-size: 0.95rem; border: 1px solid var(--border-red);
     }
-
     .quiz-char-tag {
-      display: inline-block;
-      background: var(--red-primary);
-      color: #FFFFFF;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 5px;
-      margin-bottom: 10px;
+      display: inline-block; background: var(--red-primary); color: #FFFFFF; font-size: 0.85rem;
+      font-weight: 700; padding: 3px 10px; border-radius: 5px; margin-bottom: 10px;
     }
-
-    .quiz-question {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--text-ink);
-      margin-bottom: 18px;
-      line-height: 1.6;
-    }
-
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
+    .quiz-question { font-size: 1.18rem; font-weight: 700; color: var(--text-ink); margin-bottom: 18px; line-height: 1.6; }
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
     .option-btn {
-      width: 100%;
-      text-align: left;
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-red);
-      background: var(--bg-washi);
-      color: var(--text-ink);
-      font-size: 1.02rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      width: 100%; text-align: left; padding: 14px 18px; border-radius: 10px; border: 1.5px solid var(--border-red);
+      background: var(--bg-washi); color: var(--text-ink); font-size: 1.02rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
     }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--red-primary);
-      background: var(--red-light);
-    }
-
-    .option-btn:disabled {
-      cursor: default;
-    }
-
-    .option-btn.correct {
-      background: var(--correct-bg);
-      border-color: var(--correct-green);
-      color: var(--correct-green);
-    }
-
-    .option-btn.wrong {
-      background: var(--red-light);
-      border-color: var(--red-primary);
-      color: var(--red-dark);
-    }
-
+    .option-btn:hover:not(:disabled) { border-color: var(--red-primary); background: var(--red-light); }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.correct { background: var(--correct-bg); border-color: var(--correct-green); color: var(--correct-green); }
+    .option-btn.wrong { background: var(--red-light); border-color: var(--red-primary); color: var(--red-dark); }
     .quiz-explanation {
-      display: none;
-      background: var(--bg-washi);
-      border-left: 4px solid var(--red-primary);
-      padding: 16px 18px;
-border-radius: 8px;
-margin-bottom: 20px;
-}
-.quiz-explanation.show {
-display: block;
-}
-.explanation-status {
-font-weight: 700;
-font-size: 1.05rem;
-margin-bottom: 6px;
-}
-.explanation-status.is-correct {
-color: var(--correct-green);
-}
-.explanation-status.is-wrong {
-color: var(--red-primary);
-}
-.next-btn, .restart-btn {
-background: var(--red-primary);
-color: #FFFFFF;
-border: none;
-padding: 12px 24px;
-border-radius: 8px;
-font-size: 1rem;
-font-weight: 700;
-cursor: pointer;
-transition: background 0.2s ease;
-}
-.next-btn:hover, .restart-btn:hover {
-background: var(--red-dark);
-}
-.next-btn {
-display: none;
-}
-.next-btn.show {
-display: inline-block;
-}
-.quiz-summary {
-text-align: center;
-padding: 24px 10px;
-}
-.quiz-summary h2 {
-color: var(--red-dark);
-font-size: 1.5rem;
-margin-bottom: 12px;
-}
-.quiz-summary p {
-font-size: 1.1rem;
-margin-bottom: 20px;
-}
-@media (max-width: 600px) {
-header h1 {
-font-size: 1.4rem;
-}
-.jp-quote {
-font-size: 1.2rem;
-line-height: 2.1;
-}
-.top-controls {
-flex-direction: column;
-align-items: stretch;
-}
-.nav-tabs {
-width: 100%;
-}
-.tab-btn {
-flex: 1;
-text-align: center;
-}
-.furigana-toggle-btn {
-justify-content: center;
-}
-}
-戦国御伽草子・日本語学習帖
-犬夜叉日語學習帖
-從戰國經典台詞看懂日語的語氣助詞、敬語反差與古風修辭
-📜 經典台詞與單字
-🎯 戰國日語小測驗
+      display: none; background: var(--bg-washi); border-left: 4px solid var(--red-primary);
+      padding: 16px 18px; border-radius: 8px; margin-bottom: 20px;
+    }
+    .quiz-explanation.show { display: block; }
+    .explanation-status { font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+    .explanation-status.is-correct { color: var(--correct-green); }
+    .explanation-status.is-wrong { color: var(--red-primary); }
+    .next-btn, .restart-btn {
+      background: var(--red-primary); color: #FFFFFF; border: none; padding: 12px 24px;
+      border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s ease;
+    }
+    .next-btn:hover, .restart-btn:hover { background: var(--red-dark); }
+    .next-btn { display: none; }
+    .next-btn.show { display: inline-block; }
+    .quiz-summary { text-align: center; padding: 24px 10px; }
+    .quiz-summary h2 { color: var(--red-dark); font-size: 1.5rem; margin-bottom: 12px; }
+    .quiz-summary p { font-size: 1.1rem; margin-bottom: 20px; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.4rem; }
+      .jp-quote { font-size: 1.2rem; line-height: 2.1; }
+      .top-controls { flex-direction: column; align-items: stretch; }
+      .nav-tabs { width: 100%; }
+      .tab-btn { flex: 1; text-align: center; }
+      .furigana-toggle-btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="subtitle-jp">戦国御伽草子・日本語学習帖</div>
+    <h1>犬夜叉日語學習帖</h1>
+    <p>從戰國經典台詞看懂日語的語氣助詞、敬語反差與古風修辭</p>
+  </header>
 
-
-👁️
-隱藏假名（自我測驗）
-
-選擇角色篩選台詞（共 11 位角色、15 句經典名言）：
-
-
-// ==========================================
-// 1. 完整收錄 11 位角色、共 15 句指定台詞資料庫
-// ==========================================
-const QUOTES_DATA = [
-{
-id: 1,
-character: "犬夜叉",
-jpHtml: <ruby>俺<rt>おれ</rt></ruby>は<ruby>半妖<rt>はんよう</rt></ruby>だ！どの<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>よりも<ruby>自分勝手<rt>じぶんかって</rt></ruby>で、<ruby>欲張<rt>よくば</rt></ruby>りだ――<ruby>人間<rt>にんげん</rt></ruby>ってそういうもんだろう？<ruby>俺<rt>おれ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には<ruby>人間<rt>にんげん</rt></ruby>の<ruby>血<rt>ち</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れているからこそ、<ruby>簡単<rt>かんたん</rt></ruby>にはあきらめねえんだ！,
-zh: "「我是半妖！比任何生物都更自我、貪婪——人類就是這樣吧？正因為我體內流著人類的血，所以我才不會輕易放棄！」",
-funPoint: 注意犬夜叉的自稱「<code>俺（おれ）</code>」以及句尾霸氣的「<code>あきらめねえんだ</code>」！標準日語的否定是「あきらめない」，但在熱血男性口語中，連母音「<code>ai</code>」常會音變成「<code>ee</code>」，變成「<code>あきらめねえ</code>」，展現出不服輸、粗獷又直率的少年語氣。,
-vocab: [
-{ word: "半妖", reading: "はんよう", meaning: "半妖（人類與妖怪的混血）" },
-{ word: "自分勝手", reading: "じぶんかって", meaning: "自我中心、任性" },
-{ word: "欲張り", reading: "よくばり", meaning: "貪心、貪婪" },
-{ word: "～からこそ", reading: "～からこそ", meaning: "正因為……才……" }
-],
-quiz: {
-question: "犬夜叉台詞中的「あきらめねえ」是由哪一個標準日語單字音變而來的？",
-options: [
-"あきらめない（不放棄）",
-"あきらめよう（放棄吧）",
-"あきらめろ（給我放棄）"
-],
-answer: 0,
-explanation: "在日語男性口語中，連母音「ai」常會音變成「ee」（如：ない → ねえ），用來表現粗獷、豪邁或憤怒的情緒。"
-}
-},
-{
-id: 2,
-character: "犬夜叉",
-jpHtml: <ruby>俺<rt>おれ</rt></ruby>は<ruby>妖怪<rt>ようかい</rt></ruby>でも<ruby>人間<rt>にんげん</rt></ruby>でもないから、どっちからも<ruby>許<rt>ゆる</rt></ruby>されねえ。<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>で<ruby>居場所<rt>いばしょ</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>くしかないと<ruby>思<rt>おも</rt></ruby>っていた……,
-zh: "「因為我既不是妖怪也不是人類，兩邊都不容許我，所以我以為只能靠自己的力量開創容身之處……」",
-funPoint: 日語中「<code>AでもBでもない</code>」表示「既不是 A 也不是 B」，精準道出半妖夾在兩者之間的孤獨感；而「<code>～しかない</code>」則是「除了……之外別無他法」，語氣中帶著不得不獨自堅強的無奈。,
-vocab: [
-{ word: "許される", reading: "ゆるされる", meaning: "被允許、被接納（許す的被動形）" },
-{ word: "居場所", reading: "いばしょ", meaning: "容身之處、歸屬之地" },
-{ word: "切り開く", reading: "きりひらく", meaning: "開創、突破（道路或未來）" }
-],
-quiz: {
-question: "日語單字「居場所（いばしょ）」在中文裡最貼切的意思是什麼？",
-options: [
-"修煉的場所",
-"容身之處、歸屬之地",
-"妖怪的巢穴"
-],
-answer: 1,
-explanation: "「居場所（いばしょ）」指一個人能安心待著、被接納的「容身之處」或「心靈歸屬之地」，是日語中非常核心的情感詞彙。"
-}
-},
-{
-id: 3,
-character: "犬夜叉",
-jpHtml: <ruby>人間<rt>にんげん</rt></ruby>ってやつは、<ruby>守<rt>まも</rt></ruby>りたいものができた<ruby>時<rt>とき</rt></ruby>、<ruby>力<rt>ちから</rt></ruby>が<ruby>倍増<rt>ばいぞう</rt></ruby>するんだ！,
-zh: "「人類只要有了想要守護的東西，力量就會倍增！」",
-funPoint: 開頭的「<code>人間ってやつは</code>」非常傳神！這裡的「<code>って</code>」是口語的「というのは（所謂的……）」，加上帶點隨性與敬佩的「<code>やつ（傢伙）</code>」，讓犬夜叉在誇獎人類時依然保有傲嬌、不刻意文謅謅的口吻。,
-vocab: [
-{ word: "～ってやつ", reading: "～ってやつ", meaning: "所謂的……這傢伙（口語）" },
-{ word: "守りたい", reading: "まもりたい", meaning: "想要守護（守る＋たい）" },
-{ word: "倍増する", reading: "ばいぞうする", meaning: "倍增、成倍增加" }
-],
-quiz: {
-question: "台詞「人間ってやつは」中的「って」在口語中相當於什麼意思？",
-options: [
-"というのは（所謂的……）",
-"といっても（話雖如此）",
-"ってば（都說了……）"
-],
-answer: 0,
-explanation: "在口語對話中，「名詞＋って」常取代「名詞＋というのは」，用來提出話題並對其下定義。"
-}
-},
-{
-id: 4,
-character: "日暮籬",
-jpHtml: <ruby>犬夜叉<rt>いぬやしゃ</rt></ruby>、おすわり！,
-zh: "「犬夜叉，坐下！」",
-funPoint: 全劇最經典的言靈咒語！「<code>おすわり</code>」原本是大人對幼兒說「乖乖坐好」的幼兒語，或是飼主訓練狗狗「坐下！」的指令。阿籬用這個超日常、可愛的詞彙去制服大妖怪血統的犬夜叉，製造出強烈的反差萌！,
-vocab: [
-{ word: "おすわり", reading: "おすわり", meaning: "坐下（對幼兒或寵物用的指令）" },
-{ word: "座る", reading: "すわる", meaning: "坐（動詞原形）" },
-{ word: "言霊", reading: "ことだま", meaning: "言靈（語言中蘊含的靈力）" }
-],
-quiz: {
-question: "阿籬喊出的「おすわり」在現代日語日常生活中通常用在什麼場合？",
-options: [
-"對長輩或上司敬酒時",
-"對幼兒或寵物下達「坐下」的指令時",
-"在武道館開始比武前的禮儀"
-],
-answer: 1,
-explanation: "「おすわり」由動詞「座る」加上美化語「お」演變而來，日常主要用於哄小孩坐好或訓練狗狗，用在犬夜叉身上充滿喜劇反差。"
-}
-},
-{
-id: 5,
-character: "彌勒",
-jpHtml: <ruby>私<rt>わたし</rt></ruby>の<ruby>子<rt>こ</rt></ruby>を、<ruby>産<rt>う</rt></ruby>んでくださいませんか？,
-zh: "「你可以為我生孩子嗎？」",
-funPoint: 彌勒法師搭訕的招牌金句！明明講的是超直白大膽的請求，卻刻意使用極度禮貌的敬語句型「<code>～てくださいませんか</code>（能否請您為我……呢？）」，搭配「<code>私（わたし）</code>」的斯文自稱，這種「正經八百講騷話」的敬語反差正是角色笑點所在。,
-vocab: [
-{ word: "産む", reading: "うむ", meaning: "生育、生下（孩子）" },
-{ word: "～てくださいませんか", reading: "～てくださいませんか", meaning: "能否請您為我……呢？（委婉禮貌請求）" },
-{ word: "法師", reading: "ほうし", meaning: "法師、僧侶" }
-],
-quiz: {
-question: "彌勒法師在台詞中使用的「～てくださいませんか」屬於哪一種日語語氣？",
-options: [
-"粗魯的命令語氣",
-"極度禮貌、委婉的請求敬語",
-"對晚輩的隨便口吻"
-],
-answer: 1,
-explanation: "「～てくださいませんか」比「～てください」更加客氣委婉，彌勒用如此高規格的敬語提出大膽要求，形成強烈的喜劇反差。"
-}
-},
-{
-id: 6,
-character: "珊瑚",
-jpHtml: <ruby>私<rt>わたし</rt></ruby>はもう、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>を<ruby>誰一人<rt>だれひとり</rt></ruby><ruby>失<rt>うしな</rt></ruby>いたくないの。,
-zh: "「我只是不想再失去任何重要的人了。」",
-funPoint: 「<code>誰一人（だれひとり）＋否定形</code>」是日語中極具張力的強調用法，意思是「連一個人都不想……（一個也不能少）」。句尾的「<code>～の</code>」是女性口語中用來表達內心真摯情感與決心的終助詞，溫柔卻堅定。,
-vocab: [
-{ word: "大切な人", reading: "たいせつなひと", meaning: "重要的人、珍視之人" },
-{ word: "誰一人", reading: "だれひとり", meaning: "（接否定）連一個人也（不）" },
-{ word: "失う", reading: "うしなう", meaning: "失去、喪失" }
-],
-quiz: {
-question: "在「誰一人（だれひとり）失いたくない」中，「誰一人」搭配否定形有什麼語氣效果？",
-options: [
-"表示「只有一個人」",
-"表示「連一個人都不想……」（強調一個也不能少）",
-"表示「不知道是誰」"
-],
-answer: 1,
-explanation: "「誰一人＋否定」用來強調「任何一個人都不（除外）」，將珊瑚渴望守護夥伴的強烈心情表露無遺。"
-}
-},
-{
-id: 7,
-character: "七寶",
-jpHtml: もう<ruby>泣<rt>な</rt></ruby>くな、<ruby>男<rt>おとこ</rt></ruby>はいつでも<ruby>人<rt>ひと</rt></ruby>に<ruby>涙<rt>なみだ</rt></ruby>を<ruby>見<rt>み</rt></ruby>せるもんじゃないぞ。,
-zh: "「不要再哭了，男子漢無論在什麼時候都不要讓別人看到眼淚。」",
-funPoint: 小小的狐妖七寶卻愛裝小大人！他用「<code>動詞原形＋な</code>（<code>泣くな</code>＝不准哭）」這種男子漢的強硬禁止語氣，後半句又加上說教感十足的「<code>～もんじゃないぞ</code>（不該……喔）」，配合他可愛的外表顯得格外逗趣。,
-vocab: [
-{ word: "泣くな", reading: "なくな", meaning: "不准哭、別哭（禁止形）" },
-{ word: "涙を見せる", reading: "なみだをみせる", meaning: "流露眼淚、讓人看到哭泣" },
-{ word: "～もんじゃない", reading: "～もんじゃない", meaning: "不應該……（口語勸誡，原為ものではない）" }
-],
-quiz: {
-question: "七寶說的「泣くな（なくな）」在文法上是由什麼結構構成的？",
-options: [
-"動詞ます形＋な（溫柔勸誘）",
-"動詞辭書形（原形）＋な（強硬禁止命令）",
-"形容詞＋な（感嘆語氣）"
-],
-answer: 1,
-explanation: "「動詞原形＋な」是日語中語氣很重的「禁止命令」（不准……），七寶故意用這種大男人語氣來展現男子氣概。"
-}
-},
-{
-id: 8,
-character: "桔梗",
-jpHtml: <ruby>自分<rt>じぶん</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>に<ruby>思<rt>おも</rt></ruby>って<ruby>流<rt>なが</rt></ruby>す<ruby>涙<rt>なみだ</rt></ruby>は、<ruby>恥<rt>は</rt></ruby>ずかしいことではない。,
-zh: "「因為珍惜自己的生命而流淚並不可恥。」",
-funPoint: 桔梗身為巫女，說話自帶古典莊重感。句尾不用口語的「じゃない」，而是使用書面與古風感較強的「<code>～ではない</code>」，將「流淚（流す涙）」定義為一件「不可恥的事（恥ずかしいことではない）」，字字句句充滿安慰人心的力量。,
-vocab: [
-{ word: "命", reading: "いのち", meaning: "生命、性命" },
-{ word: "涙を流す", reading: "なみだをながす", meaning: "流下眼淚" },
-{ word: "恥ずかしい", reading: "はずかしい", meaning: "可恥的、害羞的" }
-],
-quiz: {
-question: "桔梗台詞中的「涙を流す（なみだをながす）」是什麼意思？",
-options: [
-"擦乾眼淚",
-"流下眼淚",
-"忍住眼淚"
-],
-answer: 1,
-explanation: "「流す（ながす）」有流淌、流下的意思，「涙を流す」就是「流淚」。"
-}
-},
-{
-id: 9,
-character: "桔梗",
-jpHtml: <ruby>運命<rt>うんめい</rt></ruby>の<ruby>紅<rt>あか</rt></ruby>い<ruby>糸<rt>いと</rt></ruby>は<ruby>一度<rt>いちど</rt></ruby><ruby>切<rt>き</rt></ruby>れたら、<ruby>二度<rt>にど</rt></ruby>とつながらない。<ruby>お前<rt>おまえ</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>のものだ、<ruby>誰<rt>だれ</rt></ruby>にも<ruby>渡<rt>わた</rt></ruby>さん。,
-zh: "「命運的紅線一旦斷了，就再也接不上了。你的命是我的，我不會交給任何人的。」",
-funPoint: 句尾的「<code>渡さん（わたさん）</code>」是古語否定助動詞「<code>～ん</code>」（相當於現代日語的「渡さない」）。在時代劇或古風角色台詞中，使用「～ん」代替「～ない」，能瞬間營造出凜然、不容拒絕的威嚴感！,
-vocab: [
-{ word: "紅い糸", reading: "あかいいと", meaning: "紅線（命運之線）" },
-{ word: "二度と～ない", reading: "にどと～ない", meaning: "再也不……" },
-{ word: "渡さん", reading: "わたさん", meaning: "絕不交出（渡さない的古風否定）" }
-],
-quiz: {
-question: "桔梗台詞句尾的古語否定「渡さん（わたさん）」，相當於現代標準日語的哪個說法？",
-options: [
-"渡したい（想交出去）",
-"渡さない（不交出去）",
-"渡しましょう（交出去吧）"
-],
-answer: 1,
-explanation: "助動詞「ん」是文語否定助動詞「ぬ」的音變，在現代日語中常作為角色語（Role Language），用來展現古風、威嚴或老成的口吻。"
-}
-},
-{
-id: 10,
-character: "桔梗",
-jpHtml: <ruby>愚<rt>おろ</rt></ruby>かなことだ。<ruby>一瞬<rt>いっしゅん</rt></ruby>でも、<ruby>お前<rt>おまえ</rt></ruby>と<ruby>一生<rt>いっしょう</rt></ruby>を<ruby>共<rt>とも</rt></ruby>にしたいと<ruby>思<rt>おも</rt></ruby>ってしまった。,
-zh: "「是我太愚蠢了，雖然只有一瞬間，我竟然想和你廝守一生。」",
-funPoint: 這句的靈魂在於句尾的「<code>～てしまった</code>」！日語補助動詞「～てしまう」除了表示動作完成，更常用來表達「<strong>非本意、忍不住做了某事而感到懊悔或無奈</strong>」。高潔的巫女竟然動了凡心，一個「思ってしまった」道盡了她所有的掙扎與心痛。,
-vocab: [
-{ word: "愚か", reading: "おろか", meaning: "愚蠢的、荒唐的" },
-{ word: "一瞬", reading: "いっしゅん", meaning: "一瞬間" },
-{ word: "一生を共にする", reading: "いっしょうをともにする", meaning: "共度一生、廝守終生" }
-],
-quiz: {
-question: "桔梗使用「思ってしまった」中的「～てしまう」，在此處主要傳達什麼情緒？",
-options: [
-"計畫通的得意感",
-"非本意、忍不住動心後的懊悔與無奈",
-"對未來的樂觀期待"
-],
-answer: 1,
-explanation: "「～てしまう」具有「遺憾、懊悔、無可奈何」的語感，精準呈現出桔梗明明不該動情卻忍不住渴望平凡幸福的矛盾。"
-}
-},
-{
-id: 11,
-character: "桔梗",
-jpHtml: <ruby>私<rt>わたし</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>は<ruby>自由<rt>じゆう</rt></ruby>だ……<ruby>愛<rt>あい</rt></ruby>することも、<ruby>憎<rt>にく</rt></ruby>むことも……,
-zh: "「我的心是自由的……愛也好，恨也好……」",
-funPoint: 這裡使用了「<code>動詞原形＋こと</code>」將動詞名詞化（愛すること＝去愛這件事、憎むこと＝去恨這件事），並用「<code>～も、～も</code>」並列。桔梗捨棄了生前被四魂之玉與巫女職責束縛的枷鎖，語氣平靜卻充滿釋然的張力。,
-vocab: [
-{ word: "自由", reading: "じゆう", meaning: "自由" },
-{ word: "愛する", reading: "あいする", meaning: "愛、愛慕" },
-{ word: "憎む", reading: "にくむ", meaning: "恨、憎恨" }
-],
-quiz: {
-question: "日語動詞「憎む（にくむ）」的中文意思是什麼？",
-options: [
-"原諒、寬恕",
-"憎恨、怨恨",
-"忘記、遺忘"
-],
-answer: 1,
-explanation: "「憎む（にくむ）」意為「憎恨、怨恨」，與前面的「愛する（愛）」形成強烈對比。"
-}
-},
-{
-id: 12,
-character: "殺生丸",
-jpHtml: りんの<ruby>命<rt>いのち</rt></ruby>と<ruby>引<rt>ひ</rt></ruby>き<ruby>換<rt>か</rt></ruby>えにするものなど、<ruby>存在<rt>そんざい</rt></ruby>せん。,
-zh: "「用玲的生命作為代價的東西，根本就不存在。」",
-funPoint: 殺生丸大人最高冷也最深情的告白！句型「<code>～と引き換えに</code>」是「以……作為交換代價」，後接表示輕蔑或否定的「<code>～など</code>（之類的東西）」，最後以極具貴族威嚴的古風否定「<code>存在せん</code>（不存在）」作結，霸氣滿點。,
-vocab: [
-{ word: "～と引き換えに", reading: "～とひきかえに", meaning: "以……作為交換、代價" },
-{ word: "～など", reading: "～など", meaning: "……之類的（此處帶不屑語氣）" },
-{ word: "存在せん", reading: "そんざいせん", meaning: "不存在（存在しない的古風說法）" }
-],
-quiz: {
-question: "殺生丸台詞中的「～と引き換えに（～とひきかえに）」是什麼意思？",
-options: [
-"為了保護……",
-"以……作為交換代價",
-"除了……之外"
-],
-answer: 1,
-explanation: "「引き換え（ひきかえ）」是交換、兌換的意思，「Aと引き換えに」即「用 A 來交換、以 A 為代價」。"
-}
-},
-{
-id: 13,
-character: "奈落",
-jpHtml: <ruby>私<rt>わたし</rt></ruby>の<ruby>本当<rt>ほんとう</rt></ruby>の<ruby>望<rt>のぞ</rt></ruby>みは、<ruby>ただ<rt>ただ</rt></ruby><ruby>桔梗<rt>ききょう</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>を<ruby>手<rt>て</rt></ruby>に<ruby>入<rt>い</rt></ruby>れることだけだったのだ……,
-zh: "「我真正的願望，只不過是為了得到桔梗的心而已……」",
-funPoint: 大反派奈落臨終前卸下偽裝的獨白。「<code>ただ～だけ</code>」強調「僅僅、只不過是……」，而句尾的「<code>～だったのだ</code>」是「～だったんだ」的書面古風形式，用來向聽者（與自己）坦白最深層的執念。,
-vocab: [
-{ word: "望み", reading: "のぞみ", meaning: "願望、期望" },
-{ word: "手に入れる", reading: "てにいれる", meaning: "得到、入手" },
-{ word: "ただ～だけ", reading: "ただ～だけ", meaning: "僅僅……而已、只不過……" }
-],
-quiz: {
-question: "慣用語「手に入れる（てにいれる）」在中文裡是什麼意思？",
-options: [
-"放手、放棄",
-"得到、入手",
-"伸出援手"
-],
-answer: 1,
-explanation: "「手に入れる」字面是「放進手裡」，引申為「得到、獲得」，無論具體物品或抽象的心願都能使用。"
-}
-},
-{
-id: 14,
-character: "神樂",
-jpHtml: <ruby>あたし<rt>あたし</rt></ruby>は<ruby>風<rt>かぜ</rt></ruby>だ、<ruby>自由<rt>じゆう</rt></ruby>な<ruby>風<rt>かぜ</rt></ruby>だ。,
-zh: "「我是風，自由的風。」",
-funPoint: 這句展現了日語「角色語氣」的精髓！一般女性在名詞後通常省略斷定助動詞「だ」或改用「よ」，但神樂在「<code>風だ</code>」連續使用強硬的斷定助動詞「<code>だ</code>」，搭配自稱「<code>あたし</code>」，營造出桀驁不馴、帥氣又渴望擺脫束縛的大姊頭氣場。,
-vocab: [
-{ word: "あたし", reading: "あたし", meaning: "我（女性口語自稱，較私しの隨性）" },
-{ word: "風", reading: "かぜ", meaning: "風" },
-{ word: "自由な", reading: "じゆうな", meaning: "自由的（な形容詞修飾名詞）" }
-],
-quiz: {
-question: "神樂在「風だ」中連續使用斷定助動詞「だ」，在日語語感上帶來什麼效果？",
-options: [
-"顯得楚楚可憐、需要保護",
-"展現出帥氣、強硬與不羈的氣場",
-"表現出對長輩的恭敬"
-],
-answer: 1,
-explanation: "日語中名詞直接加「だ」語氣較強硬直接，女性角色使用這種語尾能塑造出帥氣、獨立、不被拘束的性格。"
-}
-},
-{
-id: 15,
-character: "神無",
-jpHtml: <ruby>花<rt>はな</rt></ruby>の<ruby>色<rt>いろ</rt></ruby>は うつりにけりな いたづらに わが<ruby>身世<rt>みよ</rt></ruby>にふる ながめせしまに,
-zh: "「春雨綿綿褪花色，容顏不再憂思中。」",
-funPoint: 神無吟誦的是日本平安時代才女「小野小町」收錄於《百人一首》的著名和歌！這首詩運用了日語古典修辭最經典的「<strong>掛詞（雙關語）</strong>」：「<code>ふる</code>」同時雙關「<strong>経る（時光流逝）</strong>」與「<strong>降る（春雨綿綿落下）</strong>」；「<code>ながめ</code>」則雙關「<strong>眺め（凝望沉思）</strong>」與「<strong>長雨（連綿春雨）</strong>」，一語雙關，意境極美。,
-vocab: [
-{ word: "うつりにけりな", reading: "うつりにけりな", meaning: "（花色）已經凋零褪色了啊（古語）" },
-{ word: "いたづらに", reading: "いたづらに", meaning: "徒然地、白白地" },
-{ word: "掛詞", reading: "かけことば", meaning: "掛詞（日本和歌中一音雙關的修辭法）" }
-],
-quiz: {
-question: "小野小町這首和歌中的「ふる」與「ながめ」運用了日本和歌的哪一種修辭技巧？",
-options: [
-"擬聲詞（オノマトペ）",
-"掛詞（雙關語，同時表示「長雨」與「凝望沉思」）",
-"尊敬語（ソンケイゴ）"
-],
-answer: 1,
-explanation: "「掛詞（かけことば）」利用日語同音異義的特性，「ふる」兼具時間流逝與下雨，「ながめ」兼具長雨與凝視沉思，是和歌的靈魂修辭。"
-}
-},
-{
-id: 16,
-character: "琥珀",
-jpHtml: かけらでつながっているこの<ruby>命<rt>いのち</rt></ruby>でみんなの<ruby>無事<rt>ぶじ</rt></ruby>が<ruby>守<rt>まも</rt></ruby>れるなら、<ruby>死<rt>し</rt></ruby>んでもかまわない。,
-zh: "「如果能用我這條靠碎片維繫的性命換取大家平安，就算死也無所謂。」",
-funPoint: 這裡有兩個超實用的中級文法！「<code>～なら</code>」表示承接前文的假設條件「如果……的話」；而句尾的「<code>～てもかまわない</code>」則是「就算……也無所謂、不在乎」，展現出琥珀年紀雖小卻願意犧牲自己的溫柔與覺悟。,
-vocab: [
-{ word: "かけら", reading: "かけら", meaning: "碎片（劇中指四魂之玉碎片）" },
-{ word: "つながる", reading: "つながる", meaning: "連接、維繫" },
-{ word: "無事", reading: "ぶじ", meaning: "平安無事" },
-{ word: "～てもかまわない", reading: "～てもかまわない", meaning: "就算……也無所謂" }
-],
-quiz: {
-question: "句型「死んでもかまわない」中的「～てもかまわない」是什麼意思？",
-options: [
-"絕對不可以……",
-"就算……也無所謂、不在乎",
-"不得不……"
-],
-answer: 1,
-explanation: "「構わない（かまわない）」意為「沒關係、不在乎」，接在「～ても」後面表示「即使……也無所謂」。"
-}
-},
-{
-id: 17,
-character: "琥珀",
-jpHtml: <ruby>死<rt>し</rt></ruby>にに<ruby>行<rt>い</rt></ruby>くんじゃない……<ruby>奈落<rt>ならく</rt></ruby>を<ruby>倒<rt>たお</rt></ruby>しに<ruby>行<rt>い</rt></ruby>くんだ。,
-zh: "「我不是去送死的……我是為了打倒奈落才去的。」",
-funPoint: 這句是日語初學者必學的「<strong>移動目的</strong>」句型「<code>動詞ます形（去ます）＋に行く</code>」！前半句「<code>死に（死ぬ的ます形去ます）＋に行く</code>＝去送死」，後半句「<code>倒し（倒す的ます形去ます）＋に行く</code>＝去打倒」，前後對比強烈，展現琥珀擺脫迷惘、決定挺身而戰的勇氣！,
-vocab: [
-{ word: "死にに行く", reading: "しににいく", meaning: "去送死（動詞ます形＋に行く）" },
-{ word: "倒す", reading: "たおす", meaning: "打倒、擊敗" },
-{ word: "～んじゃない", reading: "～んじゃない", meaning: "並不是……（否定說明）" }
-],
-quiz: {
-question: "台詞「奈落を倒しに行く」中的「倒しに行く」使用了哪一個文法規則來表達移動的目的？",
-options: [
-"動詞て形＋に行く",
-"動詞ます形（去掉ます）＋に行く",
-"動詞ない形＋に行く"
-],
-answer: 1,
-explanation: "表達「去做某事（移動目的）」時，需將動詞變為ます形並去掉「ます」，再接上「に行く／来る」（如：倒します → 倒しに行く）。"
-}
-}
-];
-// ==========================================
-// 2. 狀態管理與渲染邏輯
-// ==========================================
-let currentFilter = "全部";
-let currentQuizIndex = 0;
-let quizScore = 0;
-let answeredCount = 0;
-// 取得所有不重複角色（依照 AGENTS.md 指定順序）
-const CHARACTERS = [
-"全部", "犬夜叉", "日暮籬", "彌勒", "珊瑚",
-"七寶", "桔梗", "殺生丸", "奈落", "神樂", "神無", "琥珀"
-];
-// 初始化角色篩選按鈕
-function initFilters() {
-const container = document.getElementById("character-filters");
-container.innerHTML = CHARACTERS.map(char => <button class="filter-btn ${char === currentFilter ? 'active' : ''}" onclick="setFilter('${char}')"> ${char} </button>).join("");
-}
-// 設定篩選並重新渲染卡片
-function setFilter(character) {
-currentFilter = character;
-initFilters();
-renderQuotes();
-}
-// 渲染台詞學習卡片
-function renderQuotes() {
-const listContainer = document.getElementById("quotes-list");
-const filtered = currentFilter === "全部"
-? QUOTES_DATA
-: QUOTES_DATA.filter(item => item.character === currentFilter);
-listContainer.innerHTML = filtered.map((item, idx) => `
-
-
-${item.character}
-第 ${idx + 1} / ${filtered.length} 句
-
-${item.jpHtml}
-${item.zh}
-💡 日語好玩之處
-${item.funPoint}
-📖 重點單字整理
-
-${item.vocab.map(v => <div class="vocab-item"> <div class="vocab-word">${v.word}</div> <div class="vocab-reading">${v.reading}</div> <div class="vocab-meaning">${v.meaning}</div> </div>).join("")}
-
-
-`).join("");
-}
-// 切換假名顯示 / 隱藏
-function toggleFurigana() {
-const body = document.body;
-const isHidden = body.classList.toggle("hide-furigana");
-const label = document.getElementById("furigana-label");
-const icon = document.getElementById("furigana-icon");
-if (isHidden) {
-icon.textContent = "🙈";
-label.textContent = "顯示假名（查看讀音）";
-} else {
-icon.textContent = "👁️";
-label.textContent = "隱藏假名（自我測驗）";
-}
-}
-// 分頁切換
-function switchTab(tab) {
-const quotesView = document.getElementById("quotes-view");
-const quizView = document.getElementById("quiz-view");
-const tabQuotesBtn = document.getElementById("tab-quotes");
-const tabQuizBtn = document.getElementById("tab-quiz");
-if (tab === "quotes") {
-quotesView.classList.add("active");
-quizView.classList.remove("active");
-tabQuotesBtn.classList.add("active");
-tabQuizBtn.classList.remove("active");
-} else {
-quotesView.classList.remove("active");
-quizView.classList.add("active");
-tabQuotesBtn.classList.remove("active");
-tabQuizBtn.classList.add("active");
-renderQuiz();
-}
-}
-// ==========================================
-// 3. 互動小測驗邏輯
-// ==========================================
-function renderQuiz() {
-const container = document.getElementById("quiz-container");
-if (currentQuizIndex >= QUOTES_DATA.length) {
-const percentage = Math.round((quizScore / QUOTES_DATA.length) * 100);
-let comment = "太厲害了！你已經完全掌握戰國時代的日語奧秘！";
-if (percentage < 60) {
-comment = "再回去翻翻台詞帖複習一下語氣與單字，下次一定能拿高分！";
-} else if (percentage < 90) {
-comment = "表現很棒！對日語語感與單字已經有相當不錯的掌握囉！";
-}
-container.innerHTML = `
-
-🎉 戰國日語小測驗完成！
-你的最終得分：\({quizScore} / \){QUOTES_DATA.length}（正確率 ${percentage}%）
-${comment}
-🔄 重新挑戰測驗
-
-`;
-return;
-}
-const currentItem = QUOTES_DATA[currentQuizIndex];
-const q = currentItem.quiz;
-container.innerHTML = <div class="quiz-header"> <div class="quiz-progress">題目 ${currentQuizIndex + 1} / ${QUOTES_DATA.length}</div> <div class="quiz-score-board">目前得分：${quizScore} / ${answeredCount}</div> </div> <span class="quiz-char-tag">出題角色：${currentItem.character}</span> <div class="quiz-question">${q.question}</div> <div class="quiz-options" id="quiz-options"> ${q.options.map((opt, idx) =>
-${["A", "B", "C"][idx]}. ${opt}
-).join("")} </div> <div class="quiz-explanation" id="quiz-explanation"> <div class="explanation-status" id="explanation-status"></div> <div>${q.explanation}</div> </div> <button class="next-btn" id="next-btn" onclick="nextQuestion()"> ${currentQuizIndex + 1 === QUOTES_DATA.length ? "查看最終成績 ➡️" : "下一題 ➡️"} </button> ;
-}
-function checkAnswer(selectedIndex) {
-const currentItem = QUOTES_DATA[currentQuizIndex];
-const q = currentItem.quiz;
-const buttons = document.querySelectorAll(".option-btn");
-const explanationBox = document.getElementById("quiz-explanation");
-const statusText = document.getElementById("explanation-status");
-const nextBtn = document.getElementById("next-btn");
-answeredCount++;
-const isCorrect = selectedIndex === q.answer;
-if (isCorrect) {
-quizScore++;
-}
-// 鎖定所有按鈕並標示正誤顏色
-buttons.forEach((btn, idx) => {
-btn.disabled = true;
-if (idx === q.answer) {
-btn.classList.add("correct");
-} else if (idx === selectedIndex && !isCorrect) {
-btn.classList.add("wrong");
-}
-});
-// 更新計分板
-document.querySelector(".quiz-score-board").textContent = 目前得分：${quizScore} / ${answeredCount};
-// 顯示詳細語感/文法解析
-statusText.textContent = isCorrect ? "✅ 答對了！" : "❌ 答錯囉！";
-statusText.className = "explanation-status " + (isCorrect ? "is-correct" : "is-wrong");
-explanationBox.classList.add("show");
-nextBtn.classList.add("show");
-}
-function nextQuestion() {
-currentQuizIndex++;
-renderQuiz();
-}
-function restartQuiz() {
-currentQuizIndex = 0;
-quizScore = 0;
-answeredCount = 0;
-renderQuiz();
-}
-// 頁面載入初始化
-initFilters();
-renderQuotes();
+  <main class="container">
+    <div class="top-controls">
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="tab-quotes" onclick="switchTab('quotes')">📜 經典台詞與單字</button>
+        <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🎯 戰國日語小測驗</button>
+      </div>
+      <button class="furigana-toggle-btn" id="furigana-btn" onclick="toggleFurigana()">
