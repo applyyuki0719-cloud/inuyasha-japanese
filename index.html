@@ -4,7 +4,146 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>《犬夜叉》經典台詞收藏</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #F9F7F2;
+      color: #222222;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "Hiragino Kaku Gothic ProN", sans-serif;
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .site-header {
+      border-bottom: 2px solid #B8292F;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .site-header h1 {
+      font-size: 1.6rem;
+      color: #222222;
+      letter-spacing: 0.05em;
+    }
+
+    /* 新增表單區塊 */
+    .add-section {
+      background-color: #FFFFFF;
+      border: 1px solid #E0DCD3;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .add-section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: #B8292F;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #E0DCD3;
+      background-color: #F9F7F2;
+      color: #222222;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #B8292F;
+      background-color: #FFFFFF;
+    }
+
+    .btn-add {
+      background-color: #B8292F;
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 20px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-add:active {
+      opacity: 0.85;
+    }
+
+    /* 台詞清單 */
+    .quote-item {
+      padding: 18px 0;
+      border-bottom: 1px solid #E0DCD3;
+    }
+
+    .quote-item:first-child {
+      border-top: 1px solid #E0DCD3;
+    }
+
+    .quote-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .character-tag {
+      display: inline-block;
+      background-color: #B8292F;
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 2px 10px;
+    }
+
+    .btn-delete {
+      background: none;
+      border: none;
+      color: #888888;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .btn-delete:hover {
+      color: #B8292F;
+      text-decoration: underline;
+    }
+
+    .quote-jp {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #222222;
+      margin-bottom: 6px;
+    }
+
+    .quote-zh {
+      font-size: 0.95rem;
+      color: #555555;
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -36,6 +175,222 @@
     </main>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    const STORAGE_KEY = "inuyasha_minimal_quotes_v1";
+
+    const DEFAULT_QUOTES = [
+      {
+        id: "default-1",
+        character: "犬夜叉",
+        jp: "俺は半妖だ！どの生き物よりも勝手で欲張り――人間ってそういうもんだろ？俺の中に人間の血が流れているからこそ、簡単には諦めねえんだ！",
+        zh: "我是半妖！比任何生物都更自我、貪婪——人類就是這樣吧？正因為我體內流著人類的血，所以我才不會輕易放棄！"
+      },
+      {
+        id: "default-2",
+        character: "犬夜叉",
+        jp: "俺は妖怪でも人間でもねえ。どっちにも許されねえから、自分の力だけで居場所を作るしかねえと思ってた……",
+        zh: "因為我既不是妖怪也不是人類，兩邊都不容許我，所以我以為只能靠自己的力量開創容身之處……"
+      },
+      {
+        id: "default-3",
+        character: "犬夜叉",
+        jp: "人間は守りたいものができた時、力が倍増するんだ！",
+        zh: "人類只要有了想要守護的東西，力量就會倍增！"
+      },
+      {
+        id: "default-4",
+        character: "日暮籬",
+        jp: "犬夜叉、おすわり！",
+        zh: "犬夜叉，坐下！"
+      },
+      {
+        id: "default-5",
+        character: "彌勒",
+        jp: "私の子供を産んでくださいませんか？",
+        zh: "你可以為我生孩子嗎？"
+      },
+      {
+        id: "default-6",
+        character: "珊瑚",
+        jp: "私はもう、大切な人を誰も失いたくないだけなの。",
+        zh: "我只是不想再失去任何重要的人了。"
+      },
+      {
+        id: "default-7",
+        character: "七寶",
+        jp: "もう泣くな、男はどんな時でも人に涙を見せるもんじゃないぞ。",
+        zh: "不要再哭了，男子漢無論在什麼時候都不要讓別人看到眼淚。"
+      },
+      {
+        id: "default-8",
+        character: "桔梗",
+        jp: "自分の命が惜しくて流す涙は、恥ずかしいことではない。",
+        zh: "因為珍惜自己的生命而流淚並不可恥。"
+      },
+      {
+        id: "default-9",
+        character: "桔梗",
+        jp: "運命の赤い糸は一度切れてしまったら、二度とつながらない。",
+        zh: "命運的紅線一旦斷了，就再也接不上了。"
+      },
+      {
+        id: "default-10",
+        character: "桔梗",
+        jp: "お前の命は私のものだ、誰にも渡さん。",
+        zh: "你的命是我的，我不會交給任何人的。"
+      },
+      {
+        id: "default-11",
+        character: "桔梗",
+        jp: "私が愚かだった、一瞬でもお前と添い遂げたいと思ってしまったとは。",
+        zh: "是我太愚蠢了，雖然只有一瞬間，我竟然想和你廝守一生。"
+      },
+      {
+        id: "default-12",
+        character: "桔梗",
+        jp: "私の心は自由だ……愛するも、憎むも……",
+        zh: "我的心是自由的……愛也好，恨也好……"
+      },
+      {
+        id: "default-13",
+        character: "殺生丸",
+        jp: "りんの命と引き換えにするものなど、この世には存在しない。",
+        zh: "用玲的生命作為代價的東西，根本就不存在。"
+      },
+      {
+        id: "default-14",
+        character: "奈落",
+        jp: "俺が本当に望んだものは、ただ桔梗の心を手に入れることだけだった……",
+        zh: "我真正的願望，只不過是為了得到桔梗的心而已……"
+      },
+      {
+        id: "default-15",
+        character: "神樂",
+        jp: "あたしは風だ、自由な風だ。",
+        zh: "我是風，自由的風。"
+      },
+      {
+        id: "default-16",
+        character: "神無",
+        jp: "花の色は 移りにけりな いたづらに わが身世にふる ながめせしまに",
+        zh: "春雨綿綿褪花色，容顏不在憂思中。"
+      },
+      {
+        id: "default-17",
+        character: "琥珀",
+        jp: "かけらで繋がっている俺の命でみんなが無事なら、死んでも構わない。",
+        zh: "如果能用我這條靠碎片維繫的性命換取大家平安，就算死也無所謂。"
+      },
+      {
+        id: "default-18",
+        character: "琥珀",
+        jp: "死にに行くわけじゃない……俺は奈落を倒すために行くんだ。",
+        zh: "我不是去送死的……我是為了打倒奈落才去的。"
+      }
+    ];
+
+    let quotes = [];
+
+    function loadQuotes() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          quotes = JSON.parse(saved);
+        } catch (e) {
+          quotes = [...DEFAULT_QUOTES];
+        }
+      } else {
+        quotes = [...DEFAULT_QUOTES];
+        saveQuotes();
+      }
+    }
+
+    function saveQuotes() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(quotes));
+    }
+
+    function renderQuotes() {
+      const listContainer = document.getElementById("quotes-list");
+      listContainer.textContent = "";
+
+      quotes.forEach((item) => {
+        const article = document.createElement("article");
+        article.className = "quote-item";
+
+        const header = document.createElement("div");
+        header.className = "quote-header";
+
+        const charSpan = document.createElement("span");
+        charSpan.className = "character-tag";
+        charSpan.textContent = item.character;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-delete";
+        delBtn.textContent = "刪除";
+        delBtn.addEventListener("click", () => deleteQuote(item.id));
+
+        header.appendChild(charSpan);
+        header.appendChild(delBtn);
+
+        const jpP = document.createElement("p");
+        jpP.className = "quote-jp";
+        jpP.textContent = item.jp;
+
+        const zhP = document.createElement("p");
+        zhP.className = "quote-zh";
+        zhP.textContent = item.zh;
+
+        article.appendChild(header);
+        article.appendChild(jpP);
+        article.appendChild(zhP);
+
+        listContainer.appendChild(article);
+      });
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const characterInput = document.getElementById("character-input");
+      const jpInput = document.getElementById("jp-input");
+      const zhInput = document.getElementById("zh-input");
+
+      const character = characterInput.value.trim();
+      const jp = jpInput.value.trim();
+      const zh = zhInput.value.trim();
+
+      if (!character || !jp || !zh) return;
+
+      const newQuote = {
+        id: "custom-" + Date.now(),
+        character: character,
+        jp: jp,
+        zh: zh
+      };
+
+      quotes.unshift(newQuote);
+      saveQuotes();
+      renderQuotes();
+
+      characterInput.value = "";
+      jpInput.value = "";
+      zhInput.value = "";
+    }
+
+    function deleteQuote(id) {
+      quotes = quotes.filter((item) => item.id !== id);
+      saveQuotes();
+      renderQuotes();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadQuotes();
+      renderQuotes();
+
+      const form = document.getElementById("quote-form");
+      form.addEventListener("submit", handleFormSubmit);
+    });
+  </script>
 </body>
 </html>
