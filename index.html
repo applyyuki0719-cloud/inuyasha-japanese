@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>戰國御伽草子｜《犬夜叉》經典台詞日文學習網</title>
+  <style>
+    :root {
+      --bg: #FAF8F5; --white: #FFFFFF; --red: #C82828; --red-dark: #9A1B1B;
+      --red-light: #FCEEEE; --border: #E6CCCC; --text: #222222; --muted: #5F5F5F; --green: #2E7D32;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    header { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; padding: 1.5rem 1rem; text-align: center; }
+    nav { display: flex; justify-content: center; gap: 0.8rem; background: var(--white); padding: 0.8rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    nav button { background: transparent; border: 2px solid var(--red); color: var(--red); padding: 0.4rem 1.1rem; border-radius: 20px; font-weight: bold; cursor: pointer; }
+    nav button.active, nav button:hover { background: var(--red); color: #fff; }
+    main { max-width: 1024px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .filter-btn { background: var(--white); border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 16px; cursor: pointer; font-size: 0.88rem; }
+    .filter-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+    .ruby-btn { background: var(--white); border: 1px solid var(--red); color: var(--red); padding: 0.4rem 0.9rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    body.hide-rt rt { visibility: hidden; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+    .card { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--red); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: 0.2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(200,40,40,0.12); }
+    .badge { display: inline-block; background: var(--red-light); color: var(--red); font-size: 0.82rem; font-weight: bold; padding: 0.2rem 0.6rem; border-radius: 6px; margin-bottom: 0.5rem; }
+    .ja { font-size: 1.2rem; font-weight: bold; margin: 0.5rem 0; line-height: 2.2; }
+    ruby rt { font-size: 0.62em; color: var(--red); font-weight: normal; }
+    .zh { color: var(--muted); font-size: 0.95rem; }
+    .box { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-bottom: 1.2rem; }
+    .box h3 { color: var(--red); margin-bottom: 0.8rem; border-bottom: 1px dashed var(--border); padding-bottom: 0.4rem; }
+    .fun { background: var(--red-light); border-left: 4px solid var(--red); padding: 0.9rem; border-radius: 6px; }
+    .v-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.8rem; }
+    .v-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; }
+    .opt { display: block; width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); padding: 0.75rem 1rem; margin-bottom: 0.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+    .opt:hover:not(:disabled) { border-color: var(--red); background: var(--red-light); }
+    .opt.ok { background: #E8F5E9; border-color: var(--green); color: var(--green); font-weight: bold; }
+    .opt.no { background: var(--red-light); border-color: var(--red); color: var(--red); }
+    .exp { margin-top: 0.8rem; padding: 0.8rem; background: #FFF9E6; border-left: 4px solid #E6A100; display: none; }
+    .back { background: var(--red); color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>⛩️ 戰國御伽草子｜犬夜叉日語學習帖</h1>
+  <p>透過經典台詞體會角色語氣反差、古風用語與日語趣味</p>
+</header>
+<nav>
+  <button id="btn-home" class="active" onclick="go('home')">經典台詞與單字</button>
+  <button id="btn-quiz" onclick="go('quiz')">戰國日語小測驗</button>
+</nav>
+<main>
+  <section id="sec-home">
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <button class="ruby-btn" onclick="document.body.classList.toggle('hide-rt')">👁️ 顯示 / 隱藏假名</button>
+    </div>
+    <div class="grid" id="list"></div>
+  </section>
+  <section id="sec-detail" class="hidden">
+    <div class="toolbar">
+      <button class="back" onclick="go('home')">← 返回台詞列表</button>
+      <button class="ruby-btn" onclick="document.body.classList.toggle('hide-rt')">👁️ 顯示 / 隱藏假名</button>
+    </div>
+    <div id="detail"></div>
+  </section>
+  <section id="sec-quiz" class="hidden">
+    <div class="box">
+      <h3>🎯 戰國日語綜合小測驗（共 15 題）</h3>
+      <p style="margin-bottom:1rem; font-weight:bold; color:var(--red);">目前答對：<span id="score">0</span> / 15 題</p>
+      <div id="quiz-all"></div>
+    </div>
+  </section>
+</main>
+<script>
+const DATA = [
+  { id:1, c:"犬夜叉", ja:"おれは<ruby>半妖<rt>はんよう</rt></ruby>だ！<ruby>人間<rt>にんげん</rt></ruby>の<ruby>血<rt>ち</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れてるからこそ、おれは<ruby>簡単<rt>かんたん</rt></ruby>には<ruby>諦<rt>あきら</rt></ruby>めない！", zh:"我是半妖！正因為我體內流著人類的血，所以我才不會輕易放棄！", fun:"第一人稱『おれ』展現少年熱血氣勢；『〜からこそ』強調『正因為……才……』。", v:[{w:"半妖",r:"はんよう",p:"名詞",m:"半妖"},{w:"諦める",r:"あきらめる",p:"動詞",m:"放棄"}], q:{t:"『〜からこそ』的意思是？",o:["雖然……","正因為……才……","為了……","好像……"],a:1,e:"『〜からこそ』強烈強調原因，意為『正因為……才……』。" } },
+  { id:2, c:"犬夜叉", ja:"おれは<ruby>妖怪<rt>ようかい</rt></ruby>でも<ruby>人間<rt>にんげん</rt></ruby>でもない、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>で<ruby>居場所<rt>いばしょ</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>くしかないと<ruby>思<rt>おも</rt></ruby>ってた……", zh:"因為我既不是妖怪也不是人類，所以我以為只能靠自己的力量開創容身之處……", fun:"口語中把『思っていた』省略『い』變成『思ってた』，聽起來更自然。", v:[{w:"居場所",r:"いばしょ",p:"名詞",m:"容身之處"},{w:"切り開く",r:"きりひらく",p:"動詞",m:"開創"}], q:{t:"『居場所（いばしょ）』的意思是？",o:["武器庫","容身之處","戰場","神社"],a:1,e:"『居場所』指能夠安心待著的『容身之處』。" } },
+  { id:3, c:"犬夜叉", ja:"<ruby>人間<rt>にんげん</rt></ruby>ってのは、<ruby>守<rt>まも</rt></ruby>りたいものができた<ruby>時<rt>とき</rt></ruby>、<ruby>力<rt>ちから</rt></ruby>が<ruby>倍増<rt>ばいぞう</rt></ruby>するんだ！", zh:"人類只要有了想要守護的東西，力量就會倍增！", fun:"動詞『守る』加上『〜たい』變成『守りたい（想要守護）』，句尾『〜んだ』帶有強烈宣告語氣。", v:[{w:"守る",r:"まもる",p:"動詞",m:"守護"},{w:"倍増",r:"ばいぞう",p:"名詞",m:"倍增"}], q:{t:"『守りたい』中的『〜たい』表示什麼？",o:["否定","想要做某事","被動","命令"],a:1,e:"動詞ます形去ます＋『たい』表示『想要……』。" } },
+  { id:4, c:"日暮籬", ja:"<ruby>犬夜叉<rt>いぬやしゃ</rt></ruby>、おすわり！", zh:"犬夜叉，坐下！", fun:"『おすわり』原本是對寵物狗下指令的幼兒語，用在犬夜叉身上產生極大反差喜感！", v:[{w:"お座り",r:"おすわり",p:"感嘆",m:"坐下（對寵物用）"}], q:{t:"『おすわり』原本最常用在什麼對象？",o:["上司","寵物狗或小寶寶","武士","巫女"],a:1,e:"『おすわり』是對寵物或幼兒說『坐下』的可愛說法。" } },
+  { id:5, c:"彌勒", ja:"<ruby>私<rt>わたし</rt></ruby>の<ruby>子<rt>こ</rt></ruby>を<ruby>産<rt>う</rt></ruby>んでくれませんか？", zh:"你可以為我生孩子嗎？", fun:"文法上使用極禮貌的請求敬語『〜てくれませんか』，搭訕內容卻極度大膽，形成強烈喜劇反差。", v:[{w:"私",r:"わたし",p:"代名詞",m:"我（禮貌自稱）"},{w:"産む",r:"うむ",p:"動詞",m:"生育"}], q:{t:"『〜てくれませんか』屬於哪一種語氣？",o:["粗魯命令","禮貌委婉的請求","自言自語","古文否定"],a:1,e:"『〜てくれませんか』是很客氣的拜託句型。" } },
+  { id:6, c:"珊瑚", ja:"<ruby>私<rt>わたし</rt></ruby>はもう、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>を<ruby>誰<rt>だれ</rt></ruby>ひとり<ruby>失<rt>うしな</rt></ruby>いたくないんだ。", zh:"我只是不想再失去任何重要的人了。", fun:"『誰ひとり＋否定』是強調『連一個人都不想（失去）』的強烈否定用法。", v:[{w:"大切な",r:"たいせつな",p:"形容詞",m:"重要的"},{w:"失う",r:"うしなう",p:"動詞",m:"失去"}], q:{t:"『誰ひとり〜ない』的意思是？",o:["大家一起","連一個人都不……","只有一人","隨便哪個人"],a:1,e:"『誰ひとり』搭配否定形，表示『任何一個人都不……』。" } },
+  { id:7, c:"七寶", ja:"もう<ruby>泣<rt>な</rt></ruby>くな、<ruby>男<rt>おとこ</rt></ruby>なら<ruby>人<rt>ひと</rt></ruby>に<ruby>涙<rt>なみだ</rt></ruby>を<ruby>見<rt>み</rt></ruby>せるもんじゃないぞ。", zh:"不要再哭了，男子漢不要讓別人看到眼淚。", fun:"動詞原形＋『な（泣くな）』是直接禁止命令『別哭！』；『〜もんじゃない』是『不應該……』。", v:[{w:"泣く",r:"なく",p:"動詞",m:"哭泣"},{w:"涙",r:"なみだ",p:"名詞",m:"眼淚"}], q:{t:"動詞原形＋『な』（泣くな）代表什麼？",o:["一起哭","不哭也可以","禁止命令：別哭！","好想哭"],a:2,e:"動詞辭書形＋『な』是口語強烈的禁止命令。" } },
+  { id:8, c:"桔梗", ja:"<ruby>自分<rt>じぶん</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>にして<ruby>流<rt>なが</rt></ruby>す<ruby>涙<rt>なみだ</rt></ruby>は<ruby>恥<rt>はじ</rt></ruby>ではない。", zh:"因為珍惜自己的生命而流淚並不可恥。", fun:"句尾使用文語氣息濃厚的『〜ではない』取代現代口語『〜じゃない』，展現巫女莊重慈悲的氣質。", v:[{w:"命",r:"いのち",p:"名詞",m:"生命"},{w:"恥",r:"はじ",p:"名詞",m:"可恥之事"}], q:{t:"句中『恥（はじ）』的意思是？",o:["勇氣","可恥、羞恥","悲傷","希望"],a:1,e:"『恥（はじ）』意為恥辱或可恥的事。" } },
+  { id:9, c:"桔梗", ja:"<ruby>運命<rt>うんめい</rt></ruby>の<ruby>赤<rt>あか</rt></ruby>い<ruby>糸<rt>いと</rt></ruby>は、<ruby>一度<rt>いちど</rt></ruby><ruby>切<rt>き</rt></ruby>れたら<ruby>二度<rt>にど</rt></ruby>とつながらない。", zh:"命運的紅線一旦斷了，就再也接不上了。", fun:"『二度と』搭配否定形（つながらない），表示『再也不……、絕不再……』的決絕感。", v:[{w:"運命",r:"うんめい",p:"名詞",m:"命運"},{w:"切れる",r:"きれる",p:"動詞",m:"斷裂"}], q:{t:"『二度と〜ない』的意思是？",o:["第二次","再也不……、絕不再……","偶爾會","兩人一起"],a:1,e:"『二度と』與否定動詞連用表示『再也不會發生』。" } },
+  { id:10, c:"桔梗", ja:"<ruby>私<rt>わたし</rt></ruby>が<ruby>愚<rt>おろ</rt></ruby>かだった、<ruby>一瞬<rt>いっしゅん</rt></ruby>でもお<ruby>前<rt>まえ</rt></ruby>と<ruby>生<rt>い</rt></ruby>きようと<ruby>思<rt>おも</rt></ruby>ったことが……", zh:"是我太愚蠢了，雖然只有一瞬間，我竟然想和你廝守一生。", fun:"『生きよう（意志形）＋と思った』表示『曾經想要（一起活下去）』，倒裝句流露出極深的懊悔。", v:[{w:"愚か",r:"おろか",p:"形容詞",m:"愚蠢"},{w:"一瞬",r:"いっしゅん",p:"名詞",m:"一瞬間"}], q:{t:"形容詞『愚か（おろか）』的意思是？",o:["溫柔","堅強","愚蠢","寂寞"],a:2,e:"『愚か』意為愚蠢、笨拙。" } },
+  { id:11, c:"桔梗", ja:"<ruby>私<rt>わたし</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>は<ruby>自由<rt>じゆう</rt></ruby>だ……<ruby>愛<rt>あい</rt></ruby>するのも、<ruby>憎<rt>にく</rt></ruby>むのも……", zh:"我的心是自由的……愛也好，恨也好……", fun:"『〜のも、〜のも』將動詞名詞化並列，展現桔梗卸下巫女重擔、獲得靈魂解脫的平靜。", v:[{w:"愛する",r:"あいする",p:"動詞",m:"愛"},{w:"憎む",r:"にくむ",p:"動詞",m:"憎恨"}], q:{t:"與『愛する（愛）』相反的動詞是？",o:["信じる","憎む（にくむ）","守る","祈る"],a:1,e:"『憎む（にくむ）』是憎恨的意思。" } },
