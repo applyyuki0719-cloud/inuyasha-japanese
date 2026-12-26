@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《犬夜叉》經典台詞收藏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1>《犬夜叉》經典台詞收藏</h1>
+    </header>
+
+    <section class="add-section">
+      <h2>新增台詞</h2>
+      <form id="quote-form" class="quote-form">
+        <div class="form-group">
+          <label for="character-input">角色名字</label>
+          <input type="text" id="character-input" placeholder="例如：犬夜叉" required>
+        </div>
+        <div class="form-group">
+          <label for="jp-input">日文句子</label>
+          <textarea id="jp-input" rows="2" placeholder="輸入日文原句..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="zh-input">中文句子</label>
+          <textarea id="zh-input" rows="2" placeholder="輸入中文翻譯..." required></textarea>
+        </div>
+        <button type="submit" class="btn-add">新增台詞</button>
+      </form>
+    </section>
+
+    <main class="list-section">
+      <div id="quotes-list" class="quotes-list"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
