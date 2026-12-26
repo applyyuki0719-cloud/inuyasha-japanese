@@ -1,7 +1,7 @@
 # AGENTS.md - 犬夜叉經典名言收藏網站開發規範
 
 ## 1. 專案概述 (Project Overview)
-- **專案名稱**：戦国御伽草子・犬夜叉經典名言錄 (Inuyasha Classic Quotes Archive)
+- **專案名稱**：犬夜叉經典名言錄 (Inuyasha Classic Quotes Archive)
 - **專案目標**：打造一個具濃厚和風戰國氛圍的單頁式網站（SPA），用來展示、篩選與收藏《犬夜叉》各角色的經典台詞。
 - **技術棧要求**：
   - 採用純前端技術：**HTML5 + CSS3 + Vanilla JavaScript (ES6+)**（無需任何外部框架或打包工具，確保可直接部署於 GitHub Pages）。
